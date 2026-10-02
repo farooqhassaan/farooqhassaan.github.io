@@ -51,7 +51,7 @@
   $('heroPhoto').src = p.photo;
   $('heroPhoto').alt = p.name;
   var mail = { label: 'Email', url: 'mailto:' + p.email };
-  [mail].concat(p.links.filter(function (l) { return !l.contactOnly; })).forEach(function (l) {
+  [mail].concat(p.links).forEach(function (l) {
     $('heroLinks').appendChild(l === mail ? h('a', { class: 'pill', href: l.url }, l.label) : extLink(l, 'pill'));
   });
   Visuals.mount($('heroCanvas'), 'hero');

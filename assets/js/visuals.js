@@ -370,8 +370,8 @@
   ];
   // centre, range and speed of each drone's path, as fractions of the canvas
   var DRONES = [
-    { cx: 0.76, cy: 0.2, ax: 0.14, ay: 0.07, f: 0.21, size: 0.05, ph: 0 },
-    { cx: 0.16, cy: 0.24, ax: 0.09, ay: 0.05, f: 0.16, size: 0.03, ph: 2 }
+    { cx: 0.76, cy: 0.2, ax: 0.14, ay: 0.07, f: 0.09, size: 0.05, ph: 0 },
+    { cx: 0.16, cy: 0.24, ax: 0.09, ay: 0.05, f: 0.07, size: 0.03, ph: 2 }
   ];
 
   var SCENES = {
@@ -380,7 +380,7 @@
       DRONES.forEach(function (d) {
         var a = t * d.f * TAU + d.ph, u = Math.min(h * d.size, w * 0.05);
         drawDrone(ctx, w * (d.cx + d.ax * Math.sin(a)), h * (d.cy + d.ay * Math.sin(a * 1.7 + 1)) + u * 0.15 * Math.sin(t * 2.3 + d.ph),
-          u, t, 0.22 * Math.cos(a));
+          u, t, 0.14 * Math.cos(a));
       });
       ACTORS.forEach(function (k) {
         var s = Math.min(h * k.size, w * 0.36), dir = k.dir || 1, y = h * k.y, x, pose, extra = [];

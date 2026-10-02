@@ -21,8 +21,7 @@ window.SITE = {
     email: 'hassaanfarooq247@gmail.com',
     links: [
       { label: 'GitHub', url: 'https://github.com/farooqhassaan' },
-      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/hassaanfarooq/' },
-      { label: 'YouTube', url: 'https://www.youtube.com/@HFarooqComputerVision', contactOnly: true }   // not shown in the hero
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/hassaanfarooq/' }
       // { label: 'Google Scholar', url: '' }
     ]
   },
@@ -182,7 +181,7 @@ window.SITE = {
         'It improves person detection by an average of 6.8 mAP across the Manipal-UAV, VisDrone, HIT-UAV and our own test sets, and 2D pose estimation by 16.3 mAP on UAV-Human. The pipeline runs at roughly 20 ms latency on a Jetson Orin AGX and was deployed onboard a quadrotor UAV in flight experiments.'
       ],
       tools: ['Python', 'PyTorch', 'ROS2', 'RT-DETR', 'ViTPose'],
-      cover: { type: 'video', src: 'assets/projects/flypose-cover.mp4', poster: 'assets/projects/flypose-cover.jpg' },
+      cover: { type: 'video', src: 'assets/projects/flypose-wild-22s.mp4', poster: 'assets/projects/flypose-wild-22s.jpg' },
       media: [
         { type: 'video', src: 'assets/projects/flypose-full.mp4', poster: 'assets/projects/flypose.jpg' }
       ],
