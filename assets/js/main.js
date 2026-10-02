@@ -108,10 +108,14 @@
       });
       links.appendChild(bib);
     }
+    // title and thumbnail link to the publication's own page when it has one
+    function linked(node, label) {
+      return pub.url ? h('a', { href: pub.url, target: '_blank', rel: 'noopener', 'aria-label': label }, node) : node;
+    }
     $('pubList').appendChild(h('article', { class: 'pub reveal' },
-      pub.thumb ? h('img', { class: 'pub-thumb', src: pub.thumb, alt: '', loading: 'lazy' }) : null,
+      pub.thumb ? linked(h('img', { class: 'pub-thumb', src: pub.thumb, alt: '', loading: 'lazy' }), pub.title) : null,
       h('div', null,
-        h('h3', { class: 'pub-title' }, pub.title),
+        h('h3', { class: 'pub-title' }, linked(pub.title)),
         authors,
         h('div', { class: 'pub-venue' }, pub.venue),
         pub.summary ? h('p', { class: 'pub-summary' }, pub.summary) : null,
@@ -206,9 +210,7 @@
   });
 
   $('contactIntro').textContent = 'Based in ' + p.location + '. The quickest way to reach me is by email.';
-  $('contactLinks').append(
-    h('a', { class: 'pill primary', href: 'mailto:' + p.email }, p.email),
-    h('a', { class: 'pill', href: 'mailto:' + p.email + '?subject=CV%20request' }, 'Request CV'));
+  $('contactLinks').appendChild(h('a', { class: 'pill primary', href: 'mailto:' + p.email }, p.email));
   p.links.forEach(function (l) { $('contactLinks').appendChild(extLink(l, 'pill')); });
   $('footerText').textContent = '© ' + new Date().getFullYear() + ' ' + p.name;
 

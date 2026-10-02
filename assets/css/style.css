@@ -320,6 +320,8 @@ ul.entry-desc li::marker{ color: var(--accent); }
 .pub + .pub{ margin-top: 20px; }
 .pub-thumb{ width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
 .pub-title{ font-family: var(--display); font-weight: 600; font-size: 1.25rem; line-height: 1.3; }
+.pub-title a{ transition: color 0.25s ease; }
+.pub-title a:hover{ color: var(--accent-deep); }
 .pub-authors{ color: var(--ink-dim); margin-top: 8px; }
 .pub-authors strong{ color: var(--ink); font-weight: 600; }
 .pub-venue{ color: var(--accent); font-size: 0.92rem; margin-top: 2px; }

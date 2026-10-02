@@ -145,6 +145,7 @@ window.SITE = {
   publications: [
     {
       title: 'FlyPose: Towards Robust Human Pose Estimation From Aerial Views',
+      url: 'https://farooqhassaan.github.io/FlyPose/',   // where the title and thumbnail link to
       authors: ['Hassaan Farooq', 'Marvin Brenner', 'Peter Stütz'],
       venue: 'IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2026',
       thumb: 'assets/projects/flypose.jpg',
