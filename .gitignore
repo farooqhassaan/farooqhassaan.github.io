@@ -1,0 +1,23 @@
+# Personal documents (kept local only)
+cv/
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+_site/
+.cache/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
