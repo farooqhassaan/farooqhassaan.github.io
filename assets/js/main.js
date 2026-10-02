@@ -25,10 +25,6 @@
     return h('a', { class: cls, href: link.url, target: '_blank', rel: 'noopener' }, link.label);
   }
 
-  function tags(items) {
-    return (items || []).map(function (t) { return h('span', { class: 'skill-tag' }, t); });
-  }
-
   function ytThumb(id) { return 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg'; }
 
   /* ---------- theme ---------- */
@@ -50,10 +46,8 @@
   $('heroTagline').textContent = p.tagline;
   $('heroPhoto').src = p.photo;
   $('heroPhoto').alt = p.name;
-  var mail = { label: 'Email', url: 'mailto:' + p.email };
-  [mail].concat(p.links).forEach(function (l) {
-    $('heroLinks').appendChild(l === mail ? h('a', { class: 'pill', href: l.url }, l.label) : extLink(l, 'pill'));
-  });
+  if (p.collab) $('heroCollab').appendChild(h('span', { class: 'collab' }, p.collab));
+  p.links.forEach(function (l) { $('heroLinks').appendChild(extLink(l, 'pill')); });
   Visuals.mount($('heroCanvas'), 'hero');
 
   /* ---------- experience / education ---------- */
@@ -69,8 +63,7 @@
         h('div', { class: 'entry-org' }, e.org, e.orgNote ? h('span', { class: 'entry-org-note' }, ' · ' + e.orgNote) : null),
         h('div', { class: 'entry-date' }, e.date),
         e.bullets ? h('ul', { class: 'entry-desc' }, e.bullets.map(function (b) { return h('li', null, b); })) : null,
-        e.desc ? h('div', { class: 'entry-desc' }, e.desc) : null,
-        e.tools ? h('div', { class: 'skill-tags small' }, tags(e.tools)) : null));
+        e.desc ? h('div', { class: 'entry-desc' }, e.desc) : null));
   }
   site.experience.forEach(function (e, i) {
     (i < site.experienceVisible ? $('expList') : $('expMore')).appendChild(entry(e));
@@ -166,8 +159,8 @@
     $('viewerTag').textContent = proj.tag;
     $('viewerTitle').textContent = proj.title;
     $('viewerText').replaceChildren.apply($('viewerText'),
-      (proj.description || [proj.summary]).map(function (t) { return h('p', null, t); }));
-    $('viewerTools').replaceChildren.apply($('viewerTools'), tags(proj.tools));
+      (proj.description || [proj.summary]).map(function (t) { return h('p', null, t); })
+        .concat(proj.points ? [h('ul', null, proj.points.map(function (t) { return h('li', null, t); }))] : []));
     $('viewerLinks').replaceChildren.apply($('viewerLinks'),
       (proj.links || []).map(function (l) { return extLink(l, 'pill'); }));
     $('viewerMedia').replaceChildren.apply($('viewerMedia'), (proj.media || [proj.cover]).map(function (m) {
@@ -202,17 +195,9 @@
     $('projGrid').appendChild(tile);
   });
 
-  /* ---------- skills / contact / footer ---------- */
-  site.skills.forEach(function (g) {
-    $('skillGroups').appendChild(h('div', { class: 'reveal' },
-      h('div', { class: 'skill-group-title' }, g.title),
-      h('div', { class: 'skill-tags' }, tags(g.items))));
-  });
-
-  $('contactIntro').textContent = 'Based in ' + p.location + '. The quickest way to reach me is by email.';
-  $('contactLinks').appendChild(h('a', { class: 'pill primary', href: 'mailto:' + p.email }, p.email));
-  p.links.forEach(function (l) { $('contactLinks').appendChild(extLink(l, 'pill')); });
-  $('footerText').textContent = '© ' + new Date().getFullYear() + ' ' + p.name;
+  /* ---------- footer ---------- */
+  $('footerText').textContent = '© ' + new Date().getFullYear() + ' ' + p.name + (p.collab ? ' · ' + p.collab : '');
+  p.links.forEach(function (l) { $('footerLinks').appendChild(extLink(l)); });
 
   /* ---------- scroll behaviour ---------- */
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

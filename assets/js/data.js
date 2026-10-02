@@ -6,6 +6,7 @@
  *   { type: 'video',     src: 'assets/projects/foo.mp4', poster: 'assets/projects/foo.jpg' }
  *   { type: 'youtube',   id: 'VIDEO_ID' }
  *   { type: 'generated', scene: 'forecast' | 'mrsi' }   (code-drawn, see visuals.js)
+ * A project may list `points` (bullets shown after its description).
  * Any entry may carry a `caption`; a `cover` may carry `zoom` (e.g. 1.2) to crop in on the tile
  * and `position` (e.g. 'top') to choose which part stays visible when the tile crops it.
  */
@@ -18,7 +19,7 @@ window.SITE = {
       'human pose estimation, action recognition and human–drone visual communication.',
     photo: 'assets/img/profile.jpg',
     location: 'Munich, Germany',
-    email: 'hassaanfarooq247@gmail.com',
+    collab: 'Open to collaborations',   // shown under the tagline and in the footer
     links: [
       { label: 'GitHub', url: 'https://github.com/farooqhassaan' },
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/hassaanfarooq/' }
@@ -41,8 +42,7 @@ window.SITE = {
         'Advancing drones with computer vision research at the Institute of Flight Systems.',
         'FlyPose: Towards Robust Human Pose Estimation From Aerial Views (WACV 2026).',
         'Research focus: human-centric perception, human action recognition, human–drone visual communication.'
-      ],
-      tools: ['Python', 'PyTorch', 'ROS2']
+      ]
     },
     {
       badge: 'MRM',
@@ -56,8 +56,7 @@ window.SITE = {
         'Built a system recommending car specifications from historical data for an online car configurator.',
         'Prototyped an application generating interactive stories from text prompts by fine-tuning a German BERT model on a custom dataset.',
         'Trained a pose-based action classification model to detect Spinal Muscular Atrophy in infants.'
-      ],
-      tools: ['Python', 'PyTorch', 'Power BI', 'Excel']
+      ]
     },
     {
       badge: 'Bonn',
@@ -68,8 +67,7 @@ window.SITE = {
       bullets: [
         'Topic: human pose prediction from a single image.',
         'Trained human pose estimation and prediction models capable of forecasting poses in upcoming timesteps.'
-      ],
-      tools: ['Python', 'PyTorch', 'OpenCV']
+      ]
     },
     {
       badge: 'Bonn',
@@ -80,8 +78,7 @@ window.SITE = {
       bullets: [
         'Implemented action recognition using SVMs for DT features of human poses.',
         'Implemented and trained multi-person pose estimation using part affinity fields.'
-      ],
-      tools: ['Python', 'PyTorch', 'Matlab']
+      ]
     },
     {
       badge: 'HRF',
@@ -95,8 +92,7 @@ window.SITE = {
         'Led client projects: gathering requirements, defining tasks, managing a team and presenting results.',
         'Implemented data analytics modules and dashboards providing data-driven insights to HR leadership.',
         'Developed an Android application with data dashboards, on-device analysis and result export.'
-      ],
-      tools: ['Java', 'SQL', 'Excel', 'Python']
+      ]
     },
     {
       badge: 'JUB',
@@ -106,8 +102,7 @@ window.SITE = {
       date: 'Jun 2015 – Aug 2015 · Bremen, Germany',
       bullets: [
         'Implemented image processing tools and synchronous visualisation of MRSI images and the underlying numerical data.'
-      ],
-      tools: ['C++', 'Qt']
+      ]
     },
     {
       badge: 'JUB',
@@ -118,8 +113,7 @@ window.SITE = {
       bullets: [
         'Topic: visual analysis of magnetic resonance spectroscopy imaging data.',
         'Implemented an interactive visualisation and analysis tool for multidimensional MRSI datasets.'
-      ],
-      tools: ['C++', 'Qt']
+      ]
     }
   ],
 
@@ -181,7 +175,6 @@ window.SITE = {
         'FlyPose is a lightweight top-down human pose estimation pipeline for aerial imagery. Person detection (RT-DETR) and pose estimation (ViTPose) models were improved for the aerial perspective through multi-dataset training.',
         'It improves person detection by an average of 6.8 mAP across the Manipal-UAV, VisDrone, HIT-UAV and our own test sets, and 2D pose estimation by 16.3 mAP on UAV-Human. The pipeline runs at roughly 20 ms latency on a Jetson Orin AGX and was deployed onboard a quadrotor UAV in flight experiments.'
       ],
-      tools: ['Python', 'PyTorch', 'ROS2', 'RT-DETR', 'ViTPose'],
       cover: { type: 'video', src: 'assets/projects/flypose-wild-22s.mp4', poster: 'assets/projects/flypose-wild-22s.jpg' },
       media: [
         { type: 'video', src: 'assets/projects/flypose-full.mp4', poster: 'assets/projects/flypose.jpg' }
@@ -194,6 +187,25 @@ window.SITE = {
       ]
     },
     {
+      id: 'urteam',
+      tag: 'UniBw · Research project',
+      title: 'URTEAM',
+      summary: 'A mixed-reality testbed that links a real drone with a simulated city.',
+      description: [
+        'URTEAM (Urban/Regional Traffic, Emergency and Airspace Management) is a joint research project of Universität der Bundeswehr München and Hamburg University of Technology on safe urban air mobility: how air taxis and delivery drones can handle emergencies over a city, in coordination with traffic management on the ground.',
+        'My part was the mixed-reality environment that connects the real drone on the university\u2019s test site with traffic simulations of a virtual city in AnyLogic.'
+      ],
+      points: [
+        'The drone\u2019s live position is streamed from the ground control station into AnyLogic, where it drives a virtual air taxi over a modelled city with road traffic, traffic lights and pedestrians.',
+        'The link works in both directions: events in the simulation, such as an imminent conflict with virtual road users, can send signals back to the real drone.',
+        'Real weather and flight dynamics shape the trajectory, while the traffic situation around the landing site can be varied freely in simulation.',
+        'Demonstrated in flight: a controlled emergency landing on a busy virtual intersection, with people, vehicles and hand signals on the ground recognised onboard in real time.'
+      ],
+      cover: { type: 'video', src: 'assets/projects/urteam.mp4', poster: 'assets/projects/urteam.jpg' },
+      media: [{ type: 'video', src: 'assets/projects/urteam.mp4', poster: 'assets/projects/urteam.jpg' }],
+      links: [{ label: 'Watch on YouTube', url: 'https://youtu.be/e1S-Ccctmps' }]
+    },
+    {
       id: 'signs',
       tag: 'MRM McCann · Gesture recognition',
       title: 'SIGNS',
@@ -202,7 +214,6 @@ window.SITE = {
         'A gesture recognition model for the real-time detection of unique signs from continuous video, allowing deaf users to access clients’ services.',
         'Built at MRM McCann Frankfurt; the video is the agency’s campaign film for the project.'
       ],
-      tools: ['Python', 'PyTorch'],
       cover: { type: 'youtube', id: 'TsNPWZW-ETs', zoom: 1.34 },   // zoom crops the thumbnail's black bars
       media: [{ type: 'youtube', id: 'TsNPWZW-ETs' }],
       links: [{ label: 'Watch on YouTube', url: 'https://www.youtube.com/watch?v=TsNPWZW-ETs' }]
@@ -216,7 +227,6 @@ window.SITE = {
         'Master\u2019s thesis in the Computer Vision Group at the University of Bonn: an end-to-end system that predicts a person\u2019s poses for multiple future time steps from a single image.',
         'A multi-stage network estimates the pose in the input frame, and a recurrent (LSTM) network forecasts how that pose evolves. Action encoding as context and predicting joint displacements rather than pixel locations both improved the forecasts, giving results competitive with the state of the art on the Penn Action dataset.'
       ],
-      tools: ['Python', 'PyTorch', 'OpenCV'],
       cover: { type: 'video', src: 'assets/projects/pose-forecast.mp4', poster: 'assets/projects/pose-forecast.jpg', position: 'top' },
       media: [
         { type: 'video', src: 'assets/projects/pose-forecast-wide.mp4', poster: 'assets/projects/pose-forecast-wide.jpg' }
@@ -231,17 +241,9 @@ window.SITE = {
         'An interactive visualisation and analysis tool for multidimensional MRSI datasets. MRSI measures a chemical resonance spectrum for every voxel, which helps to characterise brain tumours and how far they have spread into healthy tissue.',
         'The tool links the image view, where voxels are overlaid on the anatomical slices, with a projected view of their metabolite data, in which scaling the metabolite axes separates the tissue classes. The animation above uses synthetic data.'
       ],
-      tools: ['C++', 'Qt'],
       cover: { type: 'generated', scene: 'mrsi' },
       media: [{ type: 'generated', scene: 'mrsi' }]
     }
-  ],
-
-  skills: [
-    { title: 'Research areas', items: ['Human pose estimation', 'Action recognition', 'Aerial perception', 'Human–drone communication', 'Pose forecasting'] },
-    { title: 'Languages', items: ['Python', 'C++', 'Java', 'SQL'] },
-    { title: 'ML & vision', items: ['PyTorch', 'TensorFlow', 'OpenCV', 'NumPy', 'Pandas', 'scikit-learn', 'ROS2'] },
-    { title: 'Tools', items: ['Git', 'AWS', 'Power BI', 'Microsoft Excel', 'Qt'] }
   ],
 
   languages: [
