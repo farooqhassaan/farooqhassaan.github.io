@@ -142,7 +142,7 @@ window.SITE = {
       url: 'https://farooqhassaan.github.io/FlyPose/',   // where the title and thumbnail link to
       authors: ['Hassaan Farooq', 'Marvin Brenner', 'Peter Stütz'],
       venue: 'IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2026',
-      thumb: 'assets/projects/flypose.jpg',
+      thumb: 'assets/projects/flypose-2.jpg',
       summary:
         'A lightweight top-down human pose estimation pipeline for aerial imagery, deployed onboard a quadrotor UAV, ' +
         'together with the FlyPose-104 dataset of manually annotated poses from difficult aerial perspectives.',
@@ -175,9 +175,9 @@ window.SITE = {
         'FlyPose is a lightweight top-down human pose estimation pipeline for aerial imagery. Person detection (RT-DETR) and pose estimation (ViTPose) models were improved for the aerial perspective through multi-dataset training.',
         'It improves person detection by an average of 6.8 mAP across the Manipal-UAV, VisDrone, HIT-UAV and our own test sets, and 2D pose estimation by 16.3 mAP on UAV-Human. The pipeline runs at roughly 20 ms latency on a Jetson Orin AGX and was deployed onboard a quadrotor UAV in flight experiments.'
       ],
-      cover: { type: 'video', src: 'assets/projects/flypose-wild-22s.mp4', poster: 'assets/projects/flypose-wild-22s.jpg' },
+      cover: { type: 'video', src: 'assets/projects/flypose.mp4', poster: 'assets/projects/flypose.jpg' },
       media: [
-        { type: 'video', src: 'assets/projects/flypose-full.mp4', poster: 'assets/projects/flypose.jpg' }
+        { type: 'video', src: 'assets/projects/flypose-2.mp4', poster: 'assets/projects/flypose-2.jpg' }
       ],
       links: [
         { label: 'Project page', url: 'https://farooqhassaan.github.io/FlyPose/' },
@@ -221,9 +221,9 @@ window.SITE = {
         'Master\u2019s thesis in the Computer Vision Group at the University of Bonn: an end-to-end system that predicts a person\u2019s poses for multiple future time steps from a single image.',
         'A multi-stage CNN inspired by OpenPose estimates the pose in the input frame, and a recurrent (LSTM) network forecasts how that pose evolves. Action encoding as context and predicting joint displacements rather than pixel locations both improved the forecasts, giving results competitive with the state of the art on the Penn Action dataset.'
       ],
-      cover: { type: 'video', src: 'assets/projects/pose-forecast.mp4', poster: 'assets/projects/pose-forecast.jpg', position: 'top' },
+      cover: { type: 'video', src: 'assets/projects/pose-forecasting.mp4', poster: 'assets/projects/pose-forecasting.jpg', position: 'top' },
       media: [
-        { type: 'video', src: 'assets/projects/pose-forecast-wide.mp4', poster: 'assets/projects/pose-forecast-wide.jpg' }
+        { type: 'video', src: 'assets/projects/pose-forecasting-2.mp4', poster: 'assets/projects/pose-forecasting-2.jpg' }
       ]
     },
     {
